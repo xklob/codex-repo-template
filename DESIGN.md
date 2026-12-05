@@ -1,152 +1,32 @@
-# Design System: [Project Name]
+# Design System: klob Standard Design
 
-Use this file as the visual source of truth for the project. Describe the design in natural language first, then back up that language with exact values where precision matters. Prefer semantic descriptions such as "deep muted teal for primary actions" over raw token dumps such as "blue-700".
+Projects made from this template start on klob Standard Design. The rules live in one place, and this file points at them instead of repeating them.
 
-If the product evolves, update this document when the visual language changes in a durable way. Do not try to catalog every one-off screen detail.
+- Guide, the source of truth: https://design.klob.io/assets/standard-guide.md
+- Token values as data: https://design.klob.io/assets/tokens.json
+- Kit (CSS, scripts, fonts, 404 page, shared Compose theme): https://design.klob.io/assets/standard-design.zip
+- Reference with live examples: https://design.klob.io/
 
-## 1. Visual Theme & Atmosphere
+Read the guide before any UI work, and copy kit files unchanged. Where this file and the guide differ, the guide wins. Record only what this product adds in section 2.
 
-Summarize the product's visual personality in a few paragraphs.
+## 1. The Standard In Brief
 
-Cover the following:
-- The overall mood and tone.
-- Whether the interface should feel dense, airy, editorial, playful, utilitarian, luxurious, technical, calm, etc.
-- What should stand out first when a user lands on the product.
-- What the interface should never feel like.
+- **Color.** Neutral surfaces: Paper `#FAFAF8` in light, Ink `#171717` in dark. One accent: Paradigm Green `#00FF00`, or `#007500` where green text sits on a light surface. Style with the role tokens (`--surface`, `--text`, `--muted`, `--line`, `--edge`, `--hover`, `--accent`, `--accent-soft`, `--accent-border`, `--error`, `--error-soft`, `--warning`, `--warning-soft`), not raw hex values. Error and warning are the only other status colors.
+- **Type.** Space Grotesk, self-hosted on the web and bundled in apps, with its licence. Monospace only for code, key caps, hex values and small eyebrow labels.
+- **Theme.** System, Light, Dark, in that order. System is the default, and dark applies when the device states no preference. One saved choice.
+- **Shape.** Square corners and 1 px dividers. Shapes that are round by nature stay round.
+- **Case.** Headings in Heading Case, written in the source. App and site names lowercase everywhere. Uppercase only on the one primary action of a view. Everything else in sentence case.
+- **Separator.** `//` between a name and its context. No `|` and no middle dot.
+- **Responsive.** No horizontal scrolling at 320 px. Touch targets of at least 44 by 44 CSS px, or 48 dp on Android. 16 px from the screen edge.
+- **Motion.** Respect the reduced-motion setting for all motion.
+- **Easter egg.** The hidden rainbow effect: the Konami key sequence, or seven taps on the version label. No visible trigger or hint.
+- **Native apps.** Map every platform color role to a role token, keep dynamic color off, and use the shared Compose theme on Android.
 
-Prompting questions:
-- What should a first-time user feel within five seconds?
-- Is the product image-first, data-first, form-first, or workflow-first?
-- Does the design rely on restraint, bold contrast, ornament, or motion?
+## 2. Project Additions
 
-## 2. Color Palette & Roles
+List only what this product adds on top of the standard: domain components, data displays, chart or illustration colors, and layout patterns the guide does not cover. Give exact values and say where each one applies. Delete this note once the section has content, and leave the section empty if the product adds nothing.
 
-List colors by descriptive name, exact value, and functional role.
-
-### Foundation
-- **[Color name]** (`#HEX`) - Primary page background. Use for ...
-- **[Color name]** (`#HEX`) - Secondary surface. Use for ...
-
-### Accent & Interactive
-- **[Color name]** (`#HEX`) - Primary action color. Use for ...
-- **[Color name]** (`#HEX`) - Secondary action or selected state. Use for ...
-
-### Typography & Structure
-- **[Color name]** (`#HEX`) - Primary text color. Use for ...
-- **[Color name]** (`#HEX`) - Secondary text color. Use for ...
-- **[Color name]** (`#HEX`) - Borders, dividers, and subtle structure. Use for ...
-
-### Functional States
-- **[Color name]** (`#HEX`) - Success states.
-- **[Color name]** (`#HEX`) - Warning states.
-- **[Color name]** (`#HEX`) - Error states.
-- **[Color name]** (`#HEX`) - Informational states.
-
-Guidance:
-- Name colors by character and job, not only hue.
-- Explain where each color belongs and where it should not be used.
-- If gradients are part of the system, describe their direction, intensity, and purpose.
-
-## 3. Typography Rules
-
-Document the typography system in terms a designer or prompting agent can reuse.
-
-Include:
-- Primary font family and any secondary or monospace families.
-- Tone of the typeface choices.
-- Weight and size rules for display text, headings, body text, labels, captions, and buttons.
-- Letter-spacing, line-height, and casing conventions.
-- Any constraints, such as "never use all caps for body copy" or "numbers should align cleanly in tables".
-
-Template:
-- **Primary font family:** [Name]
-- **Secondary font family:** [Name or "None"]
-- **Display text:** [Weight, size range, spacing, intended use]
-- **Headings:** [Weight, size range, spacing, intended use]
-- **Body text:** [Weight, size, line-height, intended use]
-- **Labels / metadata:** [Weight, size, casing, intended use]
-- **Monospace / data text:** [If applicable]
-
-## 4. Component Stylings
-
-Describe recurring component patterns in human-readable, reusable terms.
-
-### Buttons
-- Shape:
-- Primary style:
-- Secondary style:
-- Hover and pressed behavior:
-- Focus treatment:
-- Disabled treatment:
-
-### Cards / Containers
-- Corner treatment:
-- Background treatment:
-- Border and shadow strategy:
-- Internal padding:
-- When cards should feel flat vs. elevated:
-
-### Inputs / Forms
-- Input field background and border style:
-- Label and helper text treatment:
-- Validation state treatment:
-- Touch target and spacing expectations:
-
-### Navigation
-- Top-level navigation pattern:
-- Active state treatment:
-- Mobile navigation behavior:
-
-### Data Display or Domain-Specific Components
-
-Add project-specific sections for the components that actually matter in this product, for example:
-- Tables
-- Charts
-- Editors
-- Sidebars
-- Media galleries
-- Search results
-- Pricing cards
-- Timelines
-
-For each one, describe:
-- Its job in the interface.
-- Its visual hierarchy.
-- Its default and interactive states.
-- Any rules that should stay stable across screens.
-
-## 5. Layout Principles
-
-Explain the layout system at a high level.
-
-Cover:
-- Maximum content widths.
-- Grid strategy.
-- Spacing scale or base unit.
-- Section-to-section rhythm.
-- Mobile, tablet, and desktop behavior.
-- How the design handles empty space.
-- How visual emphasis should be distributed across a screen.
-
-Template prompts:
-- What is the default page frame and padding?
-- How many columns does the layout typically use?
-- What collapses or stacks first on smaller screens?
-- Should pages feel centered, edge-to-edge, dashboard-like, editorial, or app-like?
-
-## 6. Motion & Interaction Notes
-
-Document only the motion and feedback patterns that are part of the design language.
-
-Include:
-- Transition style and duration ranges.
-- Whether motion should feel crisp, soft, playful, or restrained.
-- Loading, skeleton, and empty-state behavior.
-- Rules for hover, focus, drag, selection, expansion, and page transitions.
-
-If motion is intentionally minimal, say that explicitly.
-
-## 7. Professional UI/UX Review Pass
+## 3. Professional UI/UX Review Pass
 
 Any ExecPlan that creates, changes, or can indirectly affect a browser UI,
 Electron UI, rendered documentation surface, empty/loading/error state, layout,
@@ -190,7 +70,7 @@ viewports, interaction states, findings, fixes, and deferred concerns. If no
 runnable visual target exists, state that the professional UI/UX pass is not
 applicable and explain what validation replaced it.
 
-## 8. Pre-Implementation UI Mockups
+## 4. Pre-Implementation UI Mockups
 
 For substantial UI additions, UI refactors, major responsive/layout changes, or
 new design directions, use `.agents/skills/ui-mockups/SKILL.md` during planning
@@ -215,27 +95,20 @@ above. After implementation, still capture before/after screenshots and review
 the rendered result with `.agents/skills/review-ui-screenshots/SKILL.md` when a
 runnable visual target exists.
 
-## 9. Prompting Notes
+## 5. Prompting Notes
 
-Capture short phrases that future contributors can reuse when asking an AI tool to extend the interface.
+- "Follow klob Standard Design: read the guide and use the role tokens."
+- "Square panels with 1 px dividers on a neutral surface, and green only for the primary action and selected states."
+- "Heading Case headings, lowercase names, sentence case everywhere else, and one uppercase primary action."
 
-### Reusable Descriptions
-- "[Short phrase that captures the atmosphere]"
-- "[Short phrase that captures the button style]"
-- "[Short phrase that captures the spacing approach]"
+Avoid:
 
-### Good Prompt Patterns
-- "Create a [screen/component] that matches the existing [atmosphere] and uses [primary color name] for primary actions."
-- "Keep the layout [descriptor] with [spacing descriptor] and [component descriptor]."
+- raw hex colors, rounded panels and tinted surfaces
+- uppercase labels, `|` or middle-dot separators
+- a visible Rainbow button or hint
 
-### Anti-Patterns
-- Avoid:
-- Avoid:
-- Avoid:
-
-## 10. Open Questions
+## 6. Open Questions
 
 Track unresolved design decisions that are stable enough to deserve visibility but not yet settled.
 
-- [Question]
 - [Question]

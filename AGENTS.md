@@ -1,5 +1,9 @@
 # Repository Guidelines
 
+## Design
+
+Follow klob Standard Design. `DESIGN.md` summarizes it and links the guide at https://design.klob.io/assets/standard-guide.md, the token values and the kit. Read the guide before UI work. Where repository notes and the guide differ, the guide wins.
+
 ## ExecPlans
 
 When writing complex features or significant refactors, use an ExecPlan (as described in `PLANS.md`) from design to implementation.
